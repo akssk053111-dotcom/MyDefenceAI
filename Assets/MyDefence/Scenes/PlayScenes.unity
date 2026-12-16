@@ -1307,6 +1307,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MachineGunTower
       objectReference: {fileID: 0}
+    - target: {fileID: 3523989393594532940, guid: 9ceef3d5aff9a2d4789499f45b7b1ae2, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
     - target: {fileID: 4241622359437620771, guid: 9ceef3d5aff9a2d4789499f45b7b1ae2, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -2142,6 +2146,8 @@ MonoBehaviour:
   startPoint: {fileID: 1985885299}
   endPoint: {fileID: 1742908707}
   waveInterval: 5
+  spawnDelay: 0.5
+  countdownText: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
