@@ -211,6 +211,38 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &4071840671099051483
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1106908918632494928}
+  m_Layer: 0
+  m_Name: PartToRotate
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1106908918632494928
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4071840671099051483}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.00031098948, y: 0.8368692, z: -0.00053860055}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2844607285290678060}
+  m_Father: {fileID: 5882372948846285419}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7788975819872775817
 GameObject:
   m_ObjectHideFlags: 0
@@ -242,7 +274,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9175339367983201636}
-  - {fileID: 2844607285290678060}
+  - {fileID: 1106908918632494928}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5254714731892144967
@@ -258,7 +290,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RocketTower
   attackRange: 12
-  turretHead: {fileID: 2844607285290678060}
+  turretHead: {fileID: 1106908918632494928}
   firePoint: {fileID: 3269497618868768871}
   rocketPrefab: {fileID: 1814301277411431980, guid: 92b15e920f61c5d4b827c2836c865d38, type: 3}
   rotationSpeed: 360
@@ -290,13 +322,13 @@ Transform:
   m_GameObject: {fileID: 8307617090168291367}
   serializedVersion: 2
   m_LocalRotation: {x: 0.0031379692, y: 0.0064551267, z: -0.0012619374, w: 0.9999735}
-  m_LocalPosition: {x: 0.00031098948, y: 0.8368692, z: -0.00053860055}
-  m_LocalScale: {x: 2.2263768, y: 2.2263768, z: 2.2263768}
+  m_LocalPosition: {x: 0.000000027561327, y: 0, z: 0.000000012980308}
+  m_LocalScale: {x: 2.226377, y: 2.2263768, z: 2.226377}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5930774347901756082}
   - {fileID: 3269497618868768871}
-  m_Father: {fileID: 5882372948846285419}
+  m_Father: {fileID: 1106908918632494928}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &791947940855536180
 MeshFilter:

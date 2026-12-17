@@ -87,10 +87,10 @@ public class RocketTower : MonoBehaviour
         }
 
         GameObject rocketObject = Instantiate(rocketPrefab, firePoint.position, firePoint.rotation);
-        Rocket_Projectile rocket = rocketObject.GetComponent<Rocket_Projectile>();
+        Rocket rocket = rocketObject.GetComponent<Rocket>();
         if (rocket == null)
         {
-            Debug.LogError("The Rocket projectile prefab must have a Rocket_Projectile component.", rocketObject);
+            Debug.LogError("The Rocket prefab must have a Rocket component.", rocketObject);
             Destroy(rocketObject);
             return;
         }
