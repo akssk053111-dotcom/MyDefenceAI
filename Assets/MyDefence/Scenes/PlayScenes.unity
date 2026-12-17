@@ -1434,8 +1434,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fbd6dd004324f6b9f1eab72b8cdb839, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildManager
-  machineGunTowerPrefab: {fileID: 2527823408519293314, guid: 2fb671b0d829f4242abb7f553ce95b6f, type: 3}
-  rocketTowerPrefab: {fileID: 7788975819872775817, guid: 3bc6220f13ee9fd449ce7384ca7840f8, type: 3}
+  machineGunTower:
+    towerPrefab: {fileID: 2527823408519293314, guid: 2fb671b0d829f4242abb7f553ce95b6f, type: 3}
+    price: 100
+  rocketTower:
+    towerPrefab: {fileID: 7788975819872775817, guid: 3bc6220f13ee9fd449ce7384ca7840f8, type: 3}
+    price: 250
 --- !u!1001 &1348094902
 PrefabInstance:
   m_ObjectHideFlags: 0

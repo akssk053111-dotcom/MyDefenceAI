@@ -5,6 +5,7 @@ public class Rocket : MonoBehaviour
     [SerializeField, Min(0f)] private float moveSpeed = 50f;
     [SerializeField, Min(0f)] private float explosionRadius = 3.5f;
     [SerializeField, Min(0f)] private float impactDistance = 0.5f;
+    [SerializeField, Min(0)] private int attack = 50;
 
     private Transform target;
     private Vector3 lastTargetPosition;
@@ -59,14 +60,15 @@ public class Rocket : MonoBehaviour
         float radius = Mathf.Max(0f, explosionRadius);
         float radiusSquared = radius * radius;
         GameObject targetObject = target != null ? target.gameObject : null;
-        int enemiesDestroyed = 0;
+        int enemiesHit = 0;
 
-        if (targetObject != null)
+        // 직접 맞은 타겟
+        if (targetObject != null && DamageEnemy(targetObject))
         {
-            Destroy(targetObject);
-            enemiesDestroyed++;
+            enemiesHit++;
         }
 
+        // 폭발 범위 안에 있는 다른 Enemy
         foreach (GameObject enemy in GameObject.FindGameObjectsWithTag("Enemy"))
         {
             if (enemy == targetObject)
@@ -74,15 +76,26 @@ public class Rocket : MonoBehaviour
                 continue;
             }
 
-            if ((enemy.transform.position - transform.position).sqrMagnitude <= radiusSquared)
+            if ((enemy.transform.position - transform.position).sqrMagnitude <= radiusSquared && DamageEnemy(enemy))
             {
-                Destroy(enemy);
-                enemiesDestroyed++;
+                enemiesHit++;
             }
         }
 
-        Debug.Log($"Rocket impact: destroyed {enemiesDestroyed} enemy/enemies.", this);
+        Debug.Log($"Rocket impact: {enemiesHit} enemy/enemies hit for {attack} damage.", this);
         Destroy(gameObject);
+    }
+
+    private bool DamageEnemy(GameObject enemyObject)
+    {
+        Enemy enemy = enemyObject.GetComponent<Enemy>();
+        if (enemy == null)
+        {
+            return false;
+        }
+
+        enemy.TakeDamage(attack);
+        return true;
     }
 
     private void OnDrawGizmosSelected()

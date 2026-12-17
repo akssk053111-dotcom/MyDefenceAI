@@ -4,6 +4,7 @@ public class Bullet : MonoBehaviour
 {
     [SerializeField] private Transform target;
     [SerializeField, Min(0f)] private float moveSpeed = 10f;
+    [SerializeField, Min(0)] private int attack = 50;
 
     private bool targetWasAssigned;
 
@@ -33,7 +34,12 @@ public class Bullet : MonoBehaviour
         if (remainingDistance <= distanceThisFrame)
         {
             Debug.Log("Hit Target!!!", this);
-            Destroy(target.gameObject);
+            Enemy enemy = target.GetComponent<Enemy>();
+            if (enemy != null)
+            {
+                enemy.TakeDamage(attack);
+            }
+
             Destroy(gameObject);
             return;
         }

@@ -4,8 +4,45 @@ public class Enemy : MonoBehaviour
 {
     [SerializeField] private Transform target;
     [SerializeField, Min(0f)] private float moveSpeed = 2f;
+    [SerializeField, Min(1)] private int startHp = 100;
+    [SerializeField, Min(0)] private int killReward = 50;
 
+    private int hp;
+    private bool isDead;
     private bool missingTargetReported;
+
+    public int Hp => hp;
+
+    private void Awake()
+    {
+        hp = startHp;
+    }
+
+    // 탄환/미사일에 맞았을 때 호출된다.
+    public void TakeDamage(int damage)
+    {
+        if (isDead || damage <= 0)
+        {
+            return;
+        }
+
+        hp = Mathf.Max(0, hp - damage);
+        Debug.Log($"{name} 피격! 데미지 {damage}, 남은 체력 {hp}", this);
+
+        if (hp <= 0)
+        {
+            Die();
+        }
+    }
+
+    private void Die()
+    {
+        // 같은 프레임에 여러 번 맞아도 보상은 한 번만 준다.
+        isDead = true;
+        GameData.AddMoney(killReward);
+        Debug.Log($"Enemy kill! 리워드 {killReward} Gold, 소지금 : {GameData.money}", this);
+        Destroy(gameObject);
+    }
 
     public void SetTarget(Transform newTarget)
     {
